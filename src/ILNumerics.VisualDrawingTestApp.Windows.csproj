@@ -48,13 +48,19 @@
     <UseLocalModules Condition="'$(UseLocalModules)' == ''">false</UseLocalModules>
   </PropertyGroup>
 
+  <!-- ILNumerics package version: floating, the newest 7.4.x of the configured package sources (nuget.org, local feeds).
+       Override: /p:ILNumericsVersion=7.4.102 -->
+  <PropertyGroup>
+    <ILNumericsVersion Condition="'$(ILNumericsVersion)' == ''">7.4.*</ILNumericsVersion>
+  </PropertyGroup>
+
   <ItemGroup Condition="'$(UseLocalModules)' != 'true'">
-    <PackageReference Include="ILNumerics.Computing" Version="7.4.83" />
-    <PackageReference Include="ILNumerics.Drawing.Platforms" Version="7.4.83" />
-    <PackageReference Include="ILNumerics.Toolboxes.Drawing2" Version="7.4.83" />
-    <PackageReference Include="ILNumerics.Toolboxes.Interpolation" Version="7.4.83" />
-    <PackageReference Include="ILNumerics.Toolboxes.Optimization" Version="7.4.83" />
-    <PackageReference Include="ILNumerics.Toolboxes.Statistics" Version="7.4.83" />
+    <PackageReference Include="ILNumerics.Computing" Version="$(ILNumericsVersion)" />
+    <PackageReference Include="ILNumerics.Drawing.Platforms" Version="$(ILNumericsVersion)" />
+    <PackageReference Include="ILNumerics.Toolboxes.Drawing2" Version="$(ILNumericsVersion)" />
+    <PackageReference Include="ILNumerics.Toolboxes.Interpolation" Version="$(ILNumericsVersion)" />
+    <PackageReference Include="ILNumerics.Toolboxes.Optimization" Version="$(ILNumericsVersion)" />
+    <PackageReference Include="ILNumerics.Toolboxes.Statistics" Version="$(ILNumericsVersion)" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(UseLocalModules)' == 'true'">
